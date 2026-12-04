@@ -1,42 +1,42 @@
 # Airband
 
-AirPods mikrofonu kullanılırken 48 kHz Stereo HFP modunu etkinleştirmeye çalışan bir macOS menü çubuğu uygulaması. Bu depo, **macOS 15 uyumluluğu ve yerel Türkçe desteği** eklenmiş bağımsız bir uyarlamadır.
+A macOS menu bar app that attempts to enable 48 kHz Stereo HFP while using the AirPods microphone. This repository is an independent adaptation with **macOS 15 compatibility and native Turkish localization**.
 
-## Ana proje ve kaynak
+## Upstream project and attribution
 
-Airband, **Kaeden Murphy** tarafından geliştirilmiştir. Ses motoru, uygulama mimarisi ve görsel kaynaklar ana projeden gelir.
+Airband was created by **Kaeden Murphy**. The audio engine, application architecture, and visual assets come from the upstream project.
 
-- **Ana proje:** [tangled.org/kaeden.codes/airband](https://tangled.org/kaeden.codes/airband)
-- **Ana projenin GitHub aynası:** [kaedendev/airband](https://github.com/kaedendev/airband)
-- **Temel alınan kaynak commit:** [`a4832a2e2e126e62a24b13172f2db207d5eb4c43`](https://github.com/kaedendev/airband/commit/a4832a2e2e126e62a24b13172f2db207d5eb4c43)
-- **Lisans:** [MIT](LICENSE); özgün telif bildirimi korunmuştur.
+- **Upstream project:** [tangled.org/kaeden.codes/airband](https://tangled.org/kaeden.codes/airband)
+- **Upstream GitHub mirror:** [kaedendev/airband](https://github.com/kaedendev/airband)
+- **Base commit:** [`a4832a2e2e126e62a24b13172f2db207d5eb4c43`](https://github.com/kaedendev/airband/commit/a4832a2e2e126e62a24b13172f2db207d5eb4c43)
+- **License:** [MIT](LICENSE), with the original copyright notice preserved.
 
-Bu depo, kaynak kodun belirtilen commit'ten alınan ve aşağıdaki değişikliklerle uyarlanan bir kopyasıdır. Ana projenin resmî dağıtımı değildir; önceki Git geçmişi bu depoya aktarılmamıştır.
+This repository contains a source snapshot from the commit above, adapted with the changes below. It is not an official upstream distribution, and earlier Git history has not been imported.
 
-## Bu sürümde yapılanlar
+## Changes in this version
 
-- Minimum macOS hedefi 26'dan **15.0**'a indirildi. Apple Silicon için derleme ve paketleme uyarlandı.
-- macOS 15 ile uyumlu `.icns` simgesi paketlemeye eklendi.
-- **Türkçe ve İngilizce yerel dil kaynakları** eklendi: menüler, durum mesajları, erişilebilirlik etiketleri ve mikrofon izin açıklaması. 82 arayüz anahtarı iki dilde eşleştirildi.
-- Uzun Türkçe metinler için özel menü satırları genişletildi.
-- Dil kaynağı yükleme, çeviri anahtarları ve biçim belirteçleri için testler eklendi.
-- Ayrı uygulama kimliği (`codes.kaeden.airband.local15`) kullanıldı. Mevcut yerel kurulum adı `Airband Local` olarak korunur.
-- Uyumlu sürümün ana projenin macOS 26 dağıtımıyla değiştirilmesini önlemek için **uzak güncellemeler kapatıldı**; besleme, anahtar ve güncelleme servisi tanımları kaldırıldı. Sparkle bağımlılığı ve ilgili kaynak kod henüz kaldırılmadı.
-- App Sandbox ve mikrofon yetkisi korundu. Ana uygulamaya ağ veya Bluetooth yetkisi eklenmedi.
-- Paketleme varsayılan olarak yerel ad-hoc imza kullanır. Ana geliştiricinin imza kimliğine veya yayınlama altyapısına bağlı değildir.
+- Lowered the minimum macOS deployment target from 26 to **15.0** and adapted building and packaging for Apple Silicon.
+- Added a macOS 15-compatible `.icns` icon to the app bundle.
+- Added **native Turkish and English localization** for menus, status messages, accessibility labels, and the microphone permission description. Both languages cover 82 interface keys.
+- Widened custom menu rows to accommodate longer Turkish text.
+- Added tests for localization resource loading, translation keys, and format specifiers.
+- Used a separate application identifier (`codes.kaeden.airband.local15`). The existing local installation name remains `Airband Local`.
+- **Disabled remote updates** to prevent this compatible build from being replaced by the upstream macOS 26 distribution. Removed the update feed, public key, and update service declarations. The Sparkle dependency and related source code remain in place.
+- Preserved App Sandbox and microphone access. No network or Bluetooth entitlement was added to the main app.
+- Made local ad-hoc signing the packaging default, without depending on the upstream maintainer's signing identity or release infrastructure.
 
-Ayrıntılar: [Değişiklikler](CHANGELOG.md) · [Ayarların açıklaması](docs/ayarlar.md)
+Details: [Changelog](CHANGELOG.md) · [Settings guide (Turkish)](docs/ayarlar.md)
 
-## Gereksinimler ve kapsam
+## Requirements and scope
 
-- **Çalıştırma:** macOS 15.0 veya üzeri, Apple Silicon, Stereo HFP destekleyen kulaklık ve sistem.
-- **Doğrulanan ortam:** macOS 15.7.5, M3 Max, AirPods Pro 3.
-- **Derleme:** Swift 6.2 araç zinciri ve macOS 26 veya daha yeni SDK. Yerel doğrulama Xcode 26.3, Swift 6.2.4 ve SDK 26.2 ile yapıldı.
-- Intel, diğer kulaklıklar ve diğer macOS sürümleri bu uyarlama için doğrulanmadı. iPhone uygulaması değildir.
+- **Runtime:** macOS 15.0 or later, Apple Silicon, and a headset and system that support Stereo HFP.
+- **Verified environment:** macOS 15.7.5, M3 Max, AirPods Pro 3.
+- **Build tools:** Swift 6.2 toolchain and macOS 26 SDK or newer. Local validation used Xcode 26.3, Swift 6.2.4, and SDK 26.2.
+- Intel Macs, other headsets, and other macOS versions have not been verified for this adaptation. This is not an iPhone app.
 
-Uygulama Apple'ın belgelenmemiş CoreAudio/Bluetooth özelliklerine dayanır. İşletim sistemi veya kulaklık yazılımı değişiklikleri davranışı değiştirebilir.
+The app relies on undocumented Apple CoreAudio/Bluetooth properties. Operating system or headset firmware changes may affect its behavior.
 
-## Kaynaktan derleme
+## Build from source
 
 ```sh
 git clone https://github.com/ooguza/airband.git
@@ -45,33 +45,33 @@ swift test
 ./scripts/build-app.sh
 ```
 
-Çıktı: `dist/Airband.app`. Script Apple Silicon için derler ve varsayılan olarak ad-hoc imzalar. Bu çıktı noter onaylı bir dağıtım değildir. Kendi geçerli imza kimliğiniz varsa `SIGN_IDENTITY` ile belirtebilirsiniz; noter onayı ayrıca yapılmalıdır.
+Output: `dist/Airband.app`. The script builds for Apple Silicon and uses ad-hoc signing by default. This output is not notarized. If you have a valid signing identity, you can specify it with `SIGN_IDENTITY`; notarization must be performed separately.
 
-Yerelde ana proje ile yan yana kurmak için:
+To install locally alongside the upstream app:
 
 ```sh
 ditto dist/Airband.app "/Applications/Airband Local.app"
 open "/Applications/Airband Local.app"
 ```
 
-Uygulama menü çubuğunda görünür. **Anında Mikrofon** kullanıldığında mikrofon izni gerekir. Dili **Sistem Ayarları → Genel → Dil ve Bölge → Uygulamalar** bölümünden değiştirebilirsiniz; uygulamayı yeniden açın. Sistem dilini değiştirmek gerekmez.
+The app appears in the menu bar. **Instant Mic** requires microphone permission. To change the app's language, go to **System Settings → General → Language & Region → Applications**, then relaunch the app. There is no need to change the system language.
 
-## Kullanım ve sınırlamalar
+## Usage and limitations
 
-1. Desteklenen AirPods'u Mac'e bağlayın ve menü çubuğundaki ana anahtarı açın.
-2. Geçiş bekliyorsa çalan sesi kısa süre duraklatın. Bazı uygulamalar duraklatıldığında da ses çıkışını açık tutabilir.
-3. Bluetooth klavye, fare veya kontrolcü macOS'un Stereo HFP iznini engelleyebilir. Tanılama bölümündeki durumu kontrol edin.
-4. **Anında Mikrofon**, mikrofon bağlantısını hazır tutarak bir uygulama mikrofon istediğinde bağlantı kurma beklemesini azaltmayı amaçlar. Airband ses kaydetmez veya saklamaz. Arayüzdeki `<100 ms` hedefi bu uyarlamada ölçülmedi.
+1. Connect supported AirPods to your Mac and turn on the main switch in the menu bar.
+2. If a transition is pending, briefly pause audio playback. Some apps keep their audio output connection open even while paused.
+3. Bluetooth keyboards, mice, or controllers may cause macOS to block Stereo HFP. Check the Diagnostics section for the current state.
+4. **Instant Mic** keeps the microphone connection ready to reduce connection setup time when another app requests microphone access. Airband does not record or store audio. The `<100 ms` target shown in the interface has not been measured in this adaptation.
 
-**48 kHz yazması tek başına Stereo HFP'nin etkin olduğunu kanıtlamaz.** A2DP müzik modu da 48 kHz olabilir. Tanılamada profil ve giriş etkinliği birlikte değerlendirilmelidir.
+**A 48 kHz reading alone does not prove that Stereo HFP is active.** A2DP music mode can also operate at 48 kHz. Check the profile and input activity together in Diagnostics.
 
-Yerel donanım kontrolünde Bluetooth klavye/fare bağlantıları kesildikten sonra `tsco` profili, 48.000 Hz çıkış, `stereo_allowed=true` ve `input_running=true` birlikte görüldü. Pil tüketimi, uçtan uca gecikme ve öznel ses kalitesi ölçülmedi. Spatial Audio ve kulaklık kontrollerinin davranışı farklılaşabilir.
+During local hardware verification, after disconnecting Bluetooth keyboard and mouse connections, the `tsco` profile, 48,000 Hz output, `stereo_allowed=true`, and `input_running=true` were observed together. Battery consumption, end-to-end latency, and subjective audio quality were not measured. Spatial Audio and headset controls may behave differently.
 
-## Doğrulama
+## Validation
 
-- 53 otomatik test geçti.
-- Release uygulama paketi oluşturuldu ve katı kod imzası doğrulaması geçti.
-- Binary minimum macOS sürümü 15.0, SDK damgası 26.2 olarak kontrol edildi.
-- Türkçe/İngilizce kaynak yüklemesi ve Türkçe menü görünümü doğrulandı.
+- All 53 automated tests passed.
+- The release app bundle built successfully and passed strict code signature verification.
+- The binary's minimum macOS version was confirmed as 15.0, with an SDK stamp of 26.2.
+- Turkish and English resource loading and the Turkish menu appearance were verified.
 
-Bu sonuçlar yerel test ortamına aittir; tüm desteklenen donanımlar için garanti değildir.
+These results apply to the local test environment and do not guarantee compatibility with every supported device.

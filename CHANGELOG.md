@@ -1,34 +1,34 @@
-# Değişiklikler
+# Changelog
 
-## 1.1.0 / build 2 — macOS 15 ve Türkçe uyarlaması
+## 1.1.0 / build 2 — macOS 15 compatibility and Turkish localization
 
-### Uyumluluk
+### Compatibility
 
-- SwiftPM ve uygulama paketindeki minimum sistem hedefi macOS 15.0 oldu.
-- Apple Silicon release derlemesinde gerçek SDK ve minimum sistem sürümü linker'a veriliyor.
-- Yeni simge derleme hattı yerine macOS 15'te kullanılabilen `AppIcon.icns` paketleniyor.
-- Uygulama ayrı kimlikle kuruluyor; ana proje kurulumundan bağımsız ayarlar kullanıyor.
+- Set the minimum deployment target to macOS 15.0 in SwiftPM and the app bundle.
+- Pass the actual SDK and minimum system version to the linker for Apple Silicon release builds.
+- Bundle a macOS 15-compatible `AppIcon.icns` instead of using the newer icon compilation pipeline.
+- Use a separate application identifier and preferences from the upstream installation.
 
-### Dil desteği
+### Localization
 
-- Foundation yerelleştirmesi ve SwiftPM kaynak paketleme desteği eklendi.
-- Türkçe ve İngilizce için 82 arayüz anahtarı ve yerel mikrofon izin metinleri eklendi.
-- Durum etiketleri, bekleme nedenleri, seçenekler ve erişilebilirlik metinleri yerelleştirildi.
-- Özel menü satırları 280'den 340 puntoya genişletildi.
-- Dil seçimi macOS'un uygulamaya özel dil tercihini kullanıyor.
+- Added Foundation localization and SwiftPM resource packaging.
+- Added 82 interface keys and native microphone permission descriptions in Turkish and English.
+- Localized status labels, pause reasons, options, and accessibility text.
+- Widened custom menu rows from 280 to 340 points.
+- Use the native macOS per-app language preference for language selection.
 
-### Güncellemeler ve paketleme
+### Updates and packaging
 
-- Bu uyarlamada uzak güncelleme beslemesi, açık anahtarı ve servis tanımları kaldırıldı; otomatik güncelleme bayrakları kapalı tutuldu.
-- Ana uygulamanın Sparkle mach-lookup istisnaları kaldırıldı. Sandbox ve mikrofon yetkisi korunuyor.
-- Sparkle 2.10.1 bağımlılığı korunuyor; uzak güncellemeler etkin değil.
-- Build ve DMG scriptlerinde varsayılan imza ad-hoc oldu; isteyen kişi kendi kimliğini belirtebilir.
-- Ana projeye özgü yayınlama scripti, mirror iş akışı ve özel CI koşucu ayarları bu kaynak dağıtımına dahil edilmedi.
+- Removed the remote update feed, public key, and service declarations for this adaptation; automatic update flags remain disabled.
+- Removed the main app's Sparkle mach-lookup exceptions while preserving the sandbox and microphone entitlement.
+- Retained the Sparkle 2.10.1 dependency; remote updates are not enabled.
+- Default to ad-hoc signing in the build and DMG scripts, with an optional custom signing identity.
+- Excluded the upstream-specific release script, mirror workflow, and custom CI runner configuration from this source distribution.
 
-### Testler
+### Tests
 
-- Dil kaynakları, boş olmayan çeviriler, anahtar eşleşmesi ve biçim belirteçleri kontrol ediliyor.
-- Güncelleme yapılandırması testi bu uyarlamadaki kapalı uzak güncelleme davranışını doğruluyor.
-- Toplam 53 otomatik test geçti. Ses motorunun geçiş sırası ve temel davranışı değiştirilmedi.
+- Check localization resources, nonempty translations, matching keys, and format specifiers.
+- Verify that this adaptation's configuration disables remote updates.
+- All 53 automated tests passed. The audio engine's transition order and core behavior were not changed.
 
-Kaynak ve özgün proje bilgisi için [README](README.md#ana-proje-ve-kaynak).
+See the [README](README.md#upstream-project-and-attribution) for source provenance and upstream attribution.
